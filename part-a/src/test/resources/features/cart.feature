@@ -15,8 +15,10 @@ Then the cart contains 2 "Notebook"
 @regression
 Scenario: Remove an item
 Given the customer has added 1 "Pen"
+And the customer has added 1 "Notebook"
 When the customer removes "Pen"
-Then the cart does not contain "Pen"
+Then the cart contains 1 "Notebook"
+But the cart does not contain "Pen"
 
 @smoke
 Scenario: An empty cart has no total

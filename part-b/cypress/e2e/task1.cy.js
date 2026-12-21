@@ -5,3 +5,5 @@ it('navigates from the home page to login', () => { cy.visit('/'); cy.get('a[hre
 it('navigates to the checkboxes page', () => { cy.visit('/'); cy.get('a[href="/checkboxes"]').click(); cy.get('h3').should('have.text', 'Checkboxes'); });
 it('checks the first checkbox', () => { cy.visit('/checkboxes'); cy.get('#checkboxes input').first().check().should('be.checked'); });
 it('unchecks the second checkbox', () => { cy.visit('/checkboxes'); cy.get('#checkboxes input').last().uncheck().should('not.be.checked'); });
+it('visits two pages in sequence', () => { cy.visit('/login'); cy.get('h2').should('contain', 'Login Page'); cy.visit('/checkboxes'); cy.get('h3').should('have.text', 'Checkboxes'); });
+it('submits a file upload form', () => { cy.visit('/upload'); cy.get('#file-upload').selectFile({ contents: Cypress.Buffer.from('Lab test'), fileName: 'lab.txt', mimeType: 'text/plain' }); cy.get('#file-submit').click(); cy.get('h3').should('have.text', 'File Uploaded!'); cy.get('#uploaded-files').should('contain', 'lab.txt'); });

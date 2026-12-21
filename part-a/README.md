@@ -21,3 +21,5 @@ A full-run report snapshot is included as `part-a/cucumber-report.html` and `par
 ## Assumptions
 
 An empty cart has no shipping charge and a total of $0. SAVE20 below $100 is accepted but gives no discount. Shipping is calculated after discounts.
+
+After adding the But step, the full suite passed all 22 cases again. The updated run is shown in `passing-22-tests-updated.png`. The report snapshots reflect this run.

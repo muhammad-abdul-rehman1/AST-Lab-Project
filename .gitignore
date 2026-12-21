@@ -1,0 +1,6 @@
+/part-a/target/
+/part-b/node_modules/
+/part-b/cypress/screenshots/
+/part-b/cypress/videos/
+/Lab Project.pdf
+/.vscode/

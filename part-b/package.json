@@ -1,0 +1,11 @@
+{
+    "name": "ast-part-b",
+    "private": true,
+    "scripts": {
+        "test": "cypress run",
+        "open": "cypress open"
+    },
+    "devDependencies": {
+        "cypress": "^15.0.0"
+    }
+}

@@ -1,0 +1,7 @@
+it('logs in with valid details', () => { cy.visit('/login'); cy.get('#username').type('tomsmith'); cy.get('input[type="password"]').type('SuperSecretPassword!'); cy.get('form#login button').click(); cy.get('h2').should('contain', 'Secure Area'); });
+it('rejects an incorrect password', () => { cy.visit('/login'); cy.get('#username').type('tomsmith'); cy.get('input[type="password"]').type('wrong'); cy.get('form#login button').click(); cy.get('#flash').should('contain', 'Your password is invalid!'); });
+it('rejects empty login fields', () => { cy.visit('/login'); cy.get('form#login button').click(); cy.get('#flash').should('contain', 'Your username is invalid!'); });
+it('navigates from the home page to login', () => { cy.visit('/'); cy.get('a[href="/login"]').click(); cy.get('h2').should('contain', 'Login Page'); });
+it('navigates to the checkboxes page', () => { cy.visit('/'); cy.get('a[href="/checkboxes"]').click(); cy.get('h3').should('have.text', 'Checkboxes'); });
+it('checks the first checkbox', () => { cy.visit('/checkboxes'); cy.get('#checkboxes input').first().check().should('be.checked'); });
+it('unchecks the second checkbox', () => { cy.visit('/checkboxes'); cy.get('#checkboxes input').last().uncheck().should('not.be.checked'); });

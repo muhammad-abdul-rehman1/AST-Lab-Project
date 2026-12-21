@@ -1,0 +1,1 @@
+Cypress.Commands.add('loginAsDemoUser', () => { cy.get('#username').type('tomsmith'); cy.get('#password').type('SuperSecretPassword!'); cy.get('form#login button').click(); });
